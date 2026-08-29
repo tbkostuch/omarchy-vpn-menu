@@ -1,0 +1,4 @@
+GtkDialog, GtkDialog GtkEntry, GtkDialog GtkLabel, GtkDialog GtkButton,
+GtkDialog GtkCheckButton, GtkDialog GtkMessageDialog, GtkDialog GtkComboBox {
+  font-size: 9pt;
+}

@@ -1,0 +1,6 @@
+# Keep any real secrets out of the repo.
+*.nmconnection
+!nm/*.example
+*~*.bak
+.bak*
+.DS_Store

@@ -1,0 +1,54 @@
+# GlobalProtect NetworkManager profile — TEMPLATE
+#
+# Copy this file to:
+#   /etc/NetworkManager/system-connections/GlobalProtect <NAME>.nmconnection
+# then fill in YOUR gateway and credentials below (this repo does NOT ship
+# real corporate data — you must supply your own).
+#
+# CRITICAL: This profile is the key to the "ask for password every time"
+#           behavior. The three `*-flags=1` lines make NetworkManager prompt
+#           for username/password on each connect (via the openconnect auth
+#           dialog) instead of reusing a stale cookie:
+#             password-flags=1
+#             cookie-flags=1
+#             username-flags=1
+#
+# Required packages (Arch):
+#   sudo pacman -S networkmanager-openconnect openconnect
+#
+# After editing:
+#   sudo chown root:root <file>
+#   sudo chmod 600 <file>
+#   nmcli connection reload
+
+[connection]
+id=GlobalProtect <NAME>
+uuid=<GENERATE: nmcli connection > then read / copy the uuid, or omit — NetworkManager can assign one>
+type=vpn
+
+[vpn]
+# Replace with your corporate GlobalProtect gateway (NO trailing slash on the https host form)
+gateway=https://YOUR-GATEWAY.INTRA.NET
+prevent_invalid_cert=yes
+protocol=gp
+service-type=org.freedesktop.NetworkManager.openconnect
+# Ask for credentials on every connect (do NOT remove):
+password-flags=1
+cookie-flags=1
+username-flags=1
+
+[vpn-secrets]
+# Typically auto-populated by the auth dialog on first connect. Leave the
+# fields below empty/unset — NetworkManager will prompt each time.
+gateway=https://YOUR-GATEWAY.INTRA.NET
+username=
+password=
+
+[ipv4]
+method=auto
+
+[ipv6]
+addr-gen-mode=default
+method=auto
+
+[proxy]
