@@ -18,6 +18,19 @@ Built and verified on Omarchy 4.0.1 (Hyprland, Qubes/shell) with
 
 ---
 
+## Screenshots
+
+The VPN bar menu (WireGuard + GlobalProtect) — click the shield icon in the bar:
+
+![VPN menu](docs/vpn-menu.png)
+
+The GlobalProtect login dialog — now small, floating and centered instead of
+spanning half the screen:
+
+![GlobalProtect login dialog](docs/vpn-login.png)
+
+---
+
 ## What it fixes
 
 The GlobalProtect (openconnect) login dialog shipped by NetworkManager opens as a
