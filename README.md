@@ -40,7 +40,7 @@ sudo pacman -S networkmanager-openconnect openconnect network-manager-applet
 ## Install
 
 ```bash
-git clone https://github.com/<YOUR-USER>/omarchy-vpn-menu
+git clone https://github.com/tbkostuch/omarchy-vpn-menu
 cd omarchy-vpn-menu
 ./install.sh
 ```
